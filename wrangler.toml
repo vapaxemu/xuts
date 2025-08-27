@@ -1,0 +1,35 @@
+# Yang wajib diisi
+# 1. nama worker (ubah juga di Cargo.toml)
+# 2. account id cloudflare
+# 3. KV Storage
+# 4. id KV Storage tadi
+# 5. UUID
+
+# ===============[ nama worker ]=================
+name = "xuts"
+main = "build/worker/shim.mjs"
+compatibility_date = "2024-05-23"
+minify = true
+
+# ===============[ account id ]==================
+account_id = "746f238f660aa7af320c6d26530bafb7"
+workers_dev = true
+
+# ===============[ KV STORAGE ]==================
+[[kv_namespaces]]
+binding = "AIO"
+id = "27eb3ca352024ec2a41cd27fb8812785"
+
+[build]
+command = "cargo install worker-build && worker-build --release"
+
+[env.dev]
+build = { command = "cargo install worker-build && worker-build --dev" }
+
+# =================[ UUID V4 ]===================
+[vars]
+UUID = "de13842a-e501-4778-b264-148987186288"
+MAIN_PAGE_URL = "https://raw.githubusercontent.com/vapaxemu/xuts/refs/heads/main/web/index.html"
+SUB_PAGE_URL = "https://raw.githubusercontent.com/vapaxemu/xuts/refs/heads/main/web/sub.html"
+
+# ------- Dimodifikasi oleh: @vpnjatimbot -------
